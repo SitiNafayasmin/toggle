@@ -1,15 +1,14 @@
 """
-Dashboard untuk monitor bot performance
-Run: python dashboard.py
+Dashboard untuk monitor bot performance.
+Run: python dashboard.py live 5
 """
 
 import csv
 import os
 import sys
 import time
-from datetime import datetime, timedelta
 from pathlib import Path
-from typing import List, Dict
+from typing import Dict, List
 
 
 class BotDashboard:
@@ -35,7 +34,7 @@ class BotDashboard:
             return []
     
     def get_stats(self, data: List[Dict]) -> Dict:
-        """Calculate statistics - Pure code format"""
+        """Calculate statistics untuk CSV pure code."""
         if not data:
             return {
                 "total": 0,
@@ -72,12 +71,12 @@ class BotDashboard:
         """)
             
             for i, d in enumerate(reversed(data[-5:]), 1):
-                status_icon = "✓" if d.get('Status') == 'SUCCESS' else "✗"
-                print(f"        {i}. {status_icon} {d['Code']:<30} ({d['Timestamp']})")
-            
+                code = d.get('Code', 'N/A')
+                print(f"        {i}. {code}")
+
             print(f"""
-        📁 OUTPUcode = d.get('Code', 'N/A')
-                print(f"        {i}. {code}
+        📁 OUTPUT FILE:
+        └─ {self.csv_file}
         """)
         else:
             print("""
