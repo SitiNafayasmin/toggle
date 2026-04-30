@@ -1,0 +1,53 @@
+2026-04-30 15:12:10,043 - __main__ - INFO - Created new CSV file: toggle_codes.csv
+2026-04-30 15:12:10,048 - __main__ - INFO - Starting bot with 3 threads to claim 10 codes
+2026-04-30 15:12:10,049 - __main__ - INFO - Each claim uses a fresh browser instance (anti-detection)
+2026-04-30 15:12:24,460 - __main__ - INFO - Starting bot with 3 threads to claim 10 codes
+2026-04-30 15:12:24,460 - __main__ - INFO - Each claim uses a fresh browser instance (anti-detection)
+2026-04-30 15:12:44,022 - __main__ - ERROR - [Thread 1] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:12:44,026 - __main__ - ERROR - [Thread 3] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:12:44,031 - __main__ - ERROR - [Thread 2] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:12:57,170 - __main__ - ERROR - [Thread 3] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:12:57,173 - __main__ - ERROR - [Thread 1] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:12:57,178 - __main__ - ERROR - [Thread 2] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:13:17,463 - __main__ - ERROR - [Thread 8] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:13:17,467 - __main__ - ERROR - [Thread 9] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:13:17,472 - __main__ - ERROR - [Thread 6] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:13:17,477 - __main__ - ERROR - [Thread 7] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:13:17,484 - __main__ - ERROR - [Thread 5] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+
+2026-04-30 15:13:17,492 - __main__ - ERROR - [Thread 4] Error during claim: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://toggle.org/airdrop", waiting until "networkidle"
+

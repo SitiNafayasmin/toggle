@@ -1,0 +1,185 @@
+🎯 SETUP CHECKLIST - Fresh Device (Printable)
+═══════════════════════════════════════════════════════════════════
+
+Estimasi: 15 menit
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 1: DOWNLOAD & INSTALL PYTHON (3 min)
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. Go to: https://www.python.org/downloads/
+[ ] 2. Click "Download Python 3.11"
+[ ] 3. Run installer
+[ ] 4. ⚠️ CHECK "Add Python to PATH" ← IMPORTANT!
+[ ] 5. Click "Install Now"
+[ ] 6. Wait until done
+[ ] 7. Restart computer
+
+Verify:
+[ ] Open PowerShell/Terminal
+[ ] Type: python --version
+[ ] Should show: Python 3.11.x ✓
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 2: CREATE FOLDER & COPY FILES (2 min)
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. Create folder "toggle_bot" on D: or home
+[ ] 2. Copy these 19 files to folder:
+        
+        ✓ bot_toggle.py
+        ✓ advanced_bot.py
+        ✓ dashboard.py
+        ✓ config.py
+        ✓ utils.py
+        ✓ requirements.txt
+        ✓ launcher.bat (Windows)
+        ✓ setup.bat (Windows)
+        ✓ setup.sh (Linux/Mac)
+        ✓ START_HERE.txt
+        ✓ QUICKSTART.md
+        ✓ README.md
+        ✓ EXAMPLES.md
+        ✓ TROUBLESHOOTING.md
+        ✓ INDEX.md
+        ✓ SETUP_COMPLETE.md
+        ✓ VERIFICATION.md
+        ✓ MANIFEST.md
+        ✓ UPDATE_v1.1.md
+        ✓ FRESH_START.md
+
+[ ] 3. Verify all 19 files exist in folder
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 3: OPEN TERMINAL (1 min)
+═══════════════════════════════════════════════════════════════════
+
+Windows:
+[ ] 1. Open toggle_bot folder in File Explorer
+[ ] 2. Shift + Right click on empty space
+[ ] 3. Select "Open PowerShell here"
+[ ] 4. Terminal should open in that folder
+
+Linux/Mac:
+[ ] 1. Open terminal
+[ ] 2. cd ~/toggle_bot (or your path)
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 4: INSTALL DEPENDENCIES (3 min)
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. In terminal, paste:
+
+        pip install -r requirements.txt
+
+[ ] 2. Press Enter
+[ ] 3. Wait for installation (should see "Successfully installed...")
+[ ] 4. If error, try:
+
+        pip install --upgrade pip
+        pip install -r requirements.txt
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 5: INSTALL PLAYWRIGHT BROWSERS (5 min)
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. In same terminal, paste:
+
+        playwright install chromium
+
+[ ] 2. Press Enter
+[ ] 3. Browser will download (~200MB)
+[ ] 4. Wait until "Successfully installed"
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 6: TEST SETUP (1 min)
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. In terminal, paste:
+
+        python -c "import playwright; import csv; print('✓ OK!')"
+
+[ ] 2. Press Enter
+[ ] 3. Should see: ✓ OK!
+
+If error, go back to Step 4-5
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 7: TEST BOT (2 min) - OPTIONAL
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. Edit bot_toggle.py:
+        - Line ~270: num_threads = 1
+        - Line ~271: total_codes = 1
+        - Line ~272: headless = False
+        - Save file
+
+[ ] 2. In terminal, paste:
+
+        python bot_toggle.py
+
+[ ] 3. Browser akan open
+[ ] 4. Button akan diklik
+[ ] 5. Tunggu 7 detik
+[ ] 6. Code harus terekstract dan disave
+
+[ ] 7. Check toggle_codes.csv ada code-nya
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 8: PRODUCTION SETUP (1 min)
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. Edit bot_toggle.py:
+        - num_threads = 3 (atau 4-5)
+        - total_codes = 50 (atau 100+)
+        - headless = True (lebih cepat)
+
+[ ] 2. Save file
+
+═══════════════════════════════════════════════════════════════════
+✅ STEP 9: READY TO RUN!
+═══════════════════════════════════════════════════════════════════
+
+[ ] All steps completed ✓
+
+RUN BOT:
+        python bot_toggle.py
+
+MONITOR (optional, new terminal):
+        python dashboard.py live 5
+
+CHECK RESULTS:
+        open/cat toggle_codes.csv
+
+═══════════════════════════════════════════════════════════════════
+
+WHOOPS! Something went wrong?
+
+Error: "Python not found"
+→ Reinstall Python, check "Add to PATH"
+
+Error: "ModuleNotFoundError"
+→ Run: pip install -r requirements.txt
+
+Error: "playwright not found"
+→ Run: playwright install chromium
+
+Error: "Browser crashed"
+→ Reduce num_threads to 1 or 2
+
+Error: "Timeout"
+→ Check internet connection
+→ Website might be down
+
+For more help:
+→ Read FRESH_START.md (detailed)
+→ Read TROUBLESHOOTING.md
+→ Check bot_toggle.log after run
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 DONE! You're ready to claim codes!
+
+python bot_toggle.py
+
+═══════════════════════════════════════════════════════════════════

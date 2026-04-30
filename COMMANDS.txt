@@ -1,0 +1,318 @@
+📋 QUICK COMMAND REFERENCE - Copy & Paste Ready
+═══════════════════════════════════════════════════════════════════
+
+Use this file when you just need commands, no explanation.
+
+═══════════════════════════════════════════════════════════════════
+🎯 SCENARIO 1: FRESH START (New Device)
+═══════════════════════════════════════════════════════════════════
+
+Prerequisites: Python 3.8+ installed
+Location: d:\toggle_bot (or your folder)
+
+# COPY-PASTE ALL OF THESE IN ORDER:
+
+python -m pip install --upgrade pip
+
+pip install -r requirements.txt
+
+playwright install chromium
+
+python bot_toggle.py
+
+# Result: toggle_codes.csv with codes
+
+# If greenlet error, try:
+pip install --only-binary :all: -r requirements.txt
+
+# Or direct install:
+pip install playwright openpyxl python-dotenv
+playwright install chromium
+python bot_toggle.py
+
+═══════════════════════════════════════════════════════════════════
+🎯 SCENARIO 2: JUST RUN BOT
+═══════════════════════════════════════════════════════════════════
+
+# One command:
+python bot_toggle.py
+
+# Or advanced (safer):
+python advanced_bot.py
+
+# Or interactive menu (Windows):
+launcher.bat
+
+═══════════════════════════════════════════════════════════════════
+🎯 SCENARIO 3: MONITOR WHILE RUNNING
+═══════════════════════════════════════════════════════════════════
+
+# Terminal 1: Run bot
+python bot_toggle.py
+
+# Terminal 2: Watch progress (new terminal)
+python dashboard.py live 5
+
+# View logs (new terminal)
+tail -f bot_toggle.log        # Linux/Mac
+type bot_toggle.log           # Windows (not live)
+
+═══════════════════════════════════════════════════════════════════
+🎯 SCENARIO 4: CHECK RESULTS
+═══════════════════════════════════════════════════════════════════
+
+# View codes file
+cat toggle_codes.csv          # Linux/Mac
+type toggle_codes.csv         # Windows
+
+# Statistics
+python -c "from utils import CodeManager; CodeManager.print_stats()"
+
+# Clean duplicates
+python -c "from utils import CodeManager; CodeManager.clean_duplicates()"
+
+# Export to JSON
+python -c "from utils import CodeManager; CodeManager.export_to_json()"
+
+═══════════════════════════════════════════════════════════════════
+🎯 SCENARIO 5: TROUBLESHOOT
+═══════════════════════════════════════════════════════════════════
+
+# Check Python
+python --version
+
+# Check pip packages
+pip list | grep playwright
+
+# Reinstall playwright
+pip install --upgrade pip
+pip install playwright
+playwright install chromium
+
+# Test import
+python -c "from bot_toggle import ToggleCodeClaimer; print('OK')"
+
+# Run with debug (see browser)
+# Edit bot_toggle.py: headless = False
+python bot_toggle.py
+
+# Check logs
+cat bot_toggle.log
+
+═══════════════════════════════════════════════════════════════════
+🎯 SCENARIO 6: DIFFERENT CONFIGURATIONS
+═══════════════════════════════════════════════════════════════════
+
+All options require editing bot_toggle.py at ~line 270:
+
+# QUICK TEST (1 browser, 1 code, show browser)
+num_threads = 1
+total_codes = 1
+headless = False
+
+# DAILY USE (3 browsers, 50 codes, no display)
+num_threads = 3
+total_codes = 50
+headless = True
+
+# HEAVY PRODUCTION (5+ browsers, 100+ codes)
+num_threads = 5
+total_codes = 100
+headless = True
+
+# SAFE MODE (use advanced bot)
+python advanced_bot.py
+
+═══════════════════════════════════════════════════════════════════
+🎯 SCENARIO 7: AUTOMATING RUNS
+═══════════════════════════════════════════════════════════════════
+
+# Windows - Run in background
+start "" python bot_toggle.py
+
+# Windows - Run and keep window
+python bot_toggle.py
+pause
+
+# Linux/Mac - Run in background
+nohup python3 bot_toggle.py &
+
+# Linux/Mac - Run with output
+python3 bot_toggle.py
+
+═══════════════════════════════════════════════════════════════════
+📁 BASIC FILE OPERATIONS
+═══════════════════════════════════════════════════════════════════
+
+# List files in folder
+ls                            # Linux/Mac
+dir                           # Windows
+
+# Navigate folder
+cd toggle_bot                 # Into folder
+cd ..                         # Parent folder
+pwd                           # Show current path
+
+# View file
+cat filename.txt              # Linux/Mac
+type filename.txt             # Windows
+
+# Edit file
+nano filename.py              # Linux/Mac (simple)
+code filename.py              # With VS Code
+# Windows: Right click → Open with → Notepad
+
+═══════════════════════════════════════════════════════════════════
+🔧 ENVIRONMENT INFO
+═══════════════════════════════════════════════════════════════════
+
+# Check Python version
+python --version
+
+# Check Python path
+python -c "import sys; print(sys.executable)"
+
+# Check installed packages
+pip list
+
+# Check specific package
+pip show playwright
+
+# Python location
+where python                  # Windows
+which python3                 # Linux/Mac
+
+═══════════════════════════════════════════════════════════════════
+🐛 COMMON ERRORS & FIXES
+═══════════════════════════════════════════════════════════════════
+
+ERROR: "ModuleNotFoundError: No module named 'playwright'"
+FIX:
+  pip install -r requirements.txt
+  playwright install chromium
+
+ERROR: "Python is not recognized"
+FIX:
+  Reinstall Python with "Add to PATH" checked
+  Restart device
+
+ERROR: "Permission denied"
+FIX (Linux/Mac):
+  chmod +x bot_toggle.py
+  python bot_toggle.py
+
+ERROR: "Address already in use"
+FIX:
+  Close other python processes
+  Kill port: fuser -k 8000/tcp
+
+ERROR: "Browser failed to launch"
+FIX:
+  playwright install chromium
+  Reduce num_threads to 1
+
+ERROR: "Timeout waiting for element"
+FIX:
+  Check internet connection
+  Set headless = False to debug
+  Check website still working
+
+═══════════════════════════════════════════════════════════════════
+✨ ONE-LINERS (Super Quick)
+═══════════════════════════════════════════════════════════════════
+
+# Fastest setup to run
+pip install -r requirements.txt && playwright install chromium && python bot_toggle.py
+
+# Setup + advanced bot
+pip install -r requirements.txt && playwright install chromium && python advanced_bot.py
+
+# Run with dashboard
+python bot_toggle.py & python dashboard.py live 5
+
+# Check everything works
+python -c "import playwright; import csv; import asyncio; print('All systems go!')"
+
+═══════════════════════════════════════════════════════════════════
+📊 MONITORING COMMANDS
+═══════════════════════════════════════════════════════════════════
+
+# Real-time log
+tail -f bot_toggle.log        # Linux/Mac
+
+# Last 20 lines
+tail -n 20 bot_toggle.log
+
+# Search in log
+grep "error" bot_toggle.log
+
+# Count codes
+wc -l toggle_codes.csv
+
+# Get unique codes
+sort toggle_codes.csv | uniq
+
+# Pretty print CSV
+column -t -s',' toggle_codes.csv
+
+═══════════════════════════════════════════════════════════════════
+🎯 QUICK START TEMPLATE
+═══════════════════════════════════════════════════════════════════
+
+For copy-pasting:
+
+# New device
+pip install -r requirements.txt
+playwright install chromium
+python bot_toggle.py
+
+# Quick test
+python -c "from bot_toggle import ToggleCodeClaimer; ToggleCodeClaimer().run(1,1)"
+
+# Advanced with monitoring
+python advanced_bot.py & python dashboard.py live 5
+
+# Check results
+cat toggle_codes.csv
+
+═══════════════════════════════════════════════════════════════════
+📞 WHEN STUCK
+═══════════════════════════════════════════════════════════════════
+
+1. Check logs:
+   cat bot_toggle.log
+
+2. Run debug version:
+   Edit: headless = False
+   python bot_toggle.py
+
+3. Read docs:
+   cat TROUBLESHOOTING.md
+   cat FRESH_START.md
+   cat README.md
+
+4. Reset everything:
+   rm -rf __pycache__
+   pip install -r requirements.txt --force-reinstall
+   playwright install chromium
+   python bot_toggle.py
+
+═══════════════════════════════════════════════════════════════════
+✅ SUCCESS INDICATORS
+═══════════════════════════════════════════════════════════════════
+
+You're good when:
+✓ python --version shows 3.8+
+✓ pip list shows playwright
+✓ python -c "import playwright" works
+✓ Browser opens when running bot
+✓ toggle_codes.csv has codes in it
+✓ bot_toggle.log has no ERROR
+
+═══════════════════════════════════════════════════════════════════
+
+Ready? Start with:
+
+    python bot_toggle.py
+
+═══════════════════════════════════════════════════════════════════
